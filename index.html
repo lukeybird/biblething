@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Navigation Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bible Navigation Tool</h1>
+            <div class="header-actions">
+                <button id="notesBtn" class="notes-toggle" aria-label="Toggle notes">
+                    <span>📝</span>
+                    <span class="btn-text">Notes</span>
+                </button>
+                <div class="theme-toggle">
+                    <button id="themeBtn" aria-label="Toggle theme">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="categories"></div>
+        </main>
+    </div>
+
+    <!-- Notes Panel -->
+    <div id="notesPanel" class="notes-panel">
+        <div class="notes-header">
+            <h2>Notes</h2>
+            <button id="closeNotesBtn" class="close-notes" aria-label="Close notes">✕</button>
+        </div>
+        <div class="notes-content">
+            <textarea id="notesTextarea" placeholder="Write your notes here..."></textarea>
+        </div>
+    </div>
+
+    <script src="bible-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

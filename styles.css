@@ -1,0 +1,585 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Light mode colors - Apple-inspired */
+    --bg-light: #f5f5f7;
+    --text-light: #1d1d1f;
+    --text-light-secondary: #6e6e73;
+    --card-light: #ffffff;
+    --border-light: rgba(0, 0, 0, 0.08);
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    
+    /* Dark mode colors - Modern dark */
+    --bg-dark: #000000;
+    --text-dark: #f5f5f7;
+    --text-dark-secondary: #a1a1a6;
+    --card-dark: #1c1c1e;
+    --border-dark: rgba(255, 255, 255, 0.1);
+    --shadow-dark: rgba(0, 0, 0, 0.5);
+    
+    /* Refined pastel colors with modern gradients */
+    --law: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    --history: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+    --poetry: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    --minor-prophets: linear-gradient(135deg, #e9d5ff 0%, #ddd6fe 100%);
+    --major-prophets: linear-gradient(135deg, #fecdd3 0%, #fda4af 100%);
+    --gospels: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    --acts: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+    --epistles-paul: linear-gradient(135deg, #fce7f3 0%, #f9a8d4 100%);
+    --other-epistles: linear-gradient(135deg, #d1fae5 0%, #86efac 100%);
+    --revelation: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+    
+    /* Solid colors for dark mode */
+    --law-solid: #fde68a;
+    --history-solid: #fbcfe8;
+    --poetry-solid: #bfdbfe;
+    --minor-prophets-solid: #ddd6fe;
+    --major-prophets-solid: #fda4af;
+    --gospels-solid: #a7f3d0;
+    --acts-solid: #fef08a;
+    --epistles-paul-solid: #f9a8d4;
+    --other-epistles-solid: #86efac;
+    --revelation-solid: #fdba74;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1;
+}
+
+body.light {
+    --bg: var(--bg-light);
+    --text: var(--text-light);
+    --text-secondary: var(--text-light-secondary);
+    --card: var(--card-light);
+    --border: var(--border-light);
+    --shadow: var(--shadow-light);
+}
+
+body.dark {
+    --bg: var(--bg-dark);
+    --text: var(--text-dark);
+    --text-secondary: var(--text-dark-secondary);
+    --card: var(--card-dark);
+    --border: var(--border-dark);
+    --shadow: var(--shadow-dark);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.notes-toggle {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 4px 16px var(--shadow);
+    color: var(--text);
+    font-family: inherit;
+}
+
+.notes-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.notes-toggle:active {
+    transform: translateY(0);
+}
+
+.notes-toggle span:first-child {
+    font-size: 20px;
+}
+
+.theme-toggle button {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 4px 16px var(--shadow);
+}
+
+.theme-toggle button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.theme-toggle button:active {
+    transform: scale(0.95);
+}
+
+/* Testament Sections */
+.testament-section {
+    margin-bottom: 64px;
+}
+
+.testament-header {
+    margin-bottom: 32px;
+}
+
+.testament-header h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.book-count {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+/* Category */
+.category {
+    margin-bottom: 32px;
+}
+
+.category-header {
+    padding: 20px 28px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px var(--shadow);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+}
+
+.category-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.category-header::after {
+    content: '⌄';
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 20px;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+}
+
+.category-header.summary-expanded::after {
+    transform: rotate(180deg);
+}
+
+.category-header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.category-header.law::before { background: var(--law); }
+.category-header.history::before { background: var(--history); }
+.category-header.poetry::before { background: var(--poetry); }
+.category-header.minor-prophets::before { background: var(--minor-prophets); }
+.category-header.major-prophets::before { background: var(--major-prophets); }
+.category-header.gospels::before { background: var(--gospels); }
+.category-header.acts::before { background: var(--acts); }
+.category-header.epistles-paul::before { background: var(--epistles-paul); }
+.category-header.other-epistles::before { background: var(--other-epistles); }
+.category-header.revelation::before { background: var(--revelation); }
+
+.category-header span {
+    position: relative;
+    z-index: 1;
+    color: var(--text);
+}
+
+body.dark .category-header.law::before { background: var(--law-solid); opacity: 0.15; }
+body.dark .category-header.history::before { background: var(--history-solid); opacity: 0.15; }
+body.dark .category-header.poetry::before { background: var(--poetry-solid); opacity: 0.15; }
+body.dark .category-header.minor-prophets::before { background: var(--minor-prophets-solid); opacity: 0.15; }
+body.dark .category-header.major-prophets::before { background: var(--major-prophets-solid); opacity: 0.15; }
+body.dark .category-header.gospels::before { background: var(--gospels-solid); opacity: 0.15; }
+body.dark .category-header.acts::before { background: var(--acts-solid); opacity: 0.15; }
+body.dark .category-header.epistles-paul::before { background: var(--epistles-paul-solid); opacity: 0.15; }
+body.dark .category-header.other-epistles::before { background: var(--other-epistles-solid); opacity: 0.15; }
+body.dark .category-header.revelation::before { background: var(--revelation-solid); opacity: 0.15; }
+
+/* Category Summary */
+.category-summary {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, margin 0.4s ease, padding 0.4s ease;
+    opacity: 0;
+    margin: 0;
+    padding: 0 28px;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+}
+
+.category-summary.expanded {
+    max-height: 500px;
+    opacity: 1;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.category-summary p {
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* Books List */
+.books-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.book-item {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.2s ease;
+}
+
+.book-item:last-child {
+    border-bottom: none;
+}
+
+.book-item:hover {
+    background-color: var(--bg);
+}
+
+.book-name {
+    padding: 16px 24px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.book-name::before {
+    content: '▸';
+    margin-right: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.book-name.expanded::before {
+    transform: rotate(90deg);
+}
+
+.book-name:hover {
+    color: var(--text);
+    padding-left: 28px;
+}
+
+.book-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, padding 0.4s ease;
+    opacity: 0;
+    padding: 0 24px;
+}
+
+.book-details.expanded {
+    max-height: 10000px;
+    opacity: 1;
+    padding: 24px 24px 24px 48px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.summary-section {
+    margin-bottom: 32px;
+}
+
+.summary-section:last-child {
+    margin-bottom: 0;
+}
+
+.summary-section h3 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    color: var(--text);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-section p {
+    margin-bottom: 12px;
+    text-align: left;
+    line-height: 1.7;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.subjects-list {
+    list-style: none;
+    margin-left: 0;
+    margin-top: 12px;
+}
+
+.subjects-list li {
+    margin-bottom: 16px;
+    padding-left: 24px;
+    position: relative;
+    line-height: 1.6;
+}
+
+.subjects-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.subject-name {
+    font-weight: 600;
+    margin-right: 8px;
+    color: var(--text);
+}
+
+.verse-ref {
+    font-style: normal;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', monospace;
+}
+
+/* Notes Panel */
+.notes-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background: var(--card);
+    border-left: 1px solid var(--border);
+    box-shadow: -4px 0 24px var(--shadow);
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.notes-panel.open {
+    right: 0;
+}
+
+.notes-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notes-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0;
+}
+
+.close-notes {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.close-notes:hover {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.notes-content {
+    flex: 1;
+    padding: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#notesTextarea {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#notesTextarea:focus {
+    border-color: var(--text-secondary);
+}
+
+#notesTextarea::placeholder {
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .testament-header h2 {
+        font-size: 28px;
+    }
+
+    .book-count {
+        font-size: 20px;
+    }
+
+    .category-header {
+        font-size: 18px;
+        padding: 16px 20px;
+    }
+
+    .book-name {
+        font-size: 16px;
+        padding: 14px 20px;
+    }
+
+    .book-details.expanded {
+        padding: 20px 20px 20px 40px;
+    }
+
+    .notes-panel {
+        width: 100%;
+        right: -100%;
+    }
+
+    .notes-toggle .btn-text {
+        display: none;
+    }
+
+    .notes-toggle {
+        padding: 12px;
+        min-width: 48px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .testament-header h2 {
+        font-size: 24px;
+    }
+
+    .category-header {
+        font-size: 16px;
+        padding: 14px 18px;
+    }
+
+    .book-name {
+        font-size: 15px;
+        padding: 12px 16px;
+    }
+}
